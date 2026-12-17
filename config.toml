@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   venue = "Marina Copan Convention Center"
   church = "Copan Ruinas"
   contactEmail = "hello@lauraygerard.com"
-  showSchedule = false  # Set to true to show schedule link in navigation
+  showSchedule = true  # Set to true to show schedule link in navigation
 
 [languages]
   [languages.en]
