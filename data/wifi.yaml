@@ -1,5 +1,5 @@
-# Per-day venue Wi-Fi on /schedule. Button always shows: matching Copan date (4 AM rollover), else next upcoming.
-# Add entries for cocktail (2026-12-18) or brunch (2026-12-20) once confirmed.
+# Venue Wi-Fi on /schedule. Button always shows the first entry.
+# Only the first entry is shown.
 - date: "2026-12-19"
   ssid: "Centro de Convenciones"
   password: "hmarina2019"

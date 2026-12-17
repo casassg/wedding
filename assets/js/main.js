@@ -236,35 +236,14 @@
             networks: [],
             active: null,
             _copyTimer: null,
-            _dateTimer: null,
-            _onVisibility: null,
             init() {
                 try {
                     this.networks = JSON.parse(this.$el.dataset.wifiNetworks || '[]');
                 } catch (e) {
                     this.networks = [];
                 }
-                this.updateActive();
-                this._dateTimer = setInterval(() => this.updateActive(), 60000);
-                this._onVisibility = () => { if (!document.hidden) this.updateActive(); };
-                document.addEventListener('visibilitychange', this._onVisibility);
-            },
-            currentCopanDate(now = new Date()) {
-                const shifted = new Date(now.getTime() - 4 * 60 * 60 * 1000);
-                return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Tegucigalpa', year: 'numeric', month: '2-digit', day: '2-digit' }).format(shifted);
-            },
-            updateActive() {
-                const today = this.currentCopanDate();
-                // Button is always visible: today's or the next upcoming
-                // event's network, or the last one once all have passed.
-                const sorted = [...this.networks].sort((a, b) => a.date.localeCompare(b.date));
-                const match = sorted.find((n) => n.date >= today) || sorted[sorted.length - 1] || null;
-                if (!match && this.open) this.closeModal();
-                if (match && this.active && match.date !== this.active.date) {
-                    clearTimeout(this._copyTimer);
-                    this.copied = false;
-                }
-                this.active = match;
+                // Button is always visible, showing the first network.
+                this.active = this.networks[0] || null;
             },
             openModal() {
                 if (!this.active) return;
@@ -315,8 +294,6 @@
             },
             destroy() {
                 clearTimeout(this._copyTimer);
-                clearInterval(this._dateTimer);
-                document.removeEventListener('visibilitychange', this._onVisibility);
                 if (this.open) document.body.classList.remove('wifi-modal-open');
             },
         }));
