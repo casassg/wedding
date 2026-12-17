@@ -1,6 +1,6 @@
 # Venue Wi-Fi on /schedule. Button always shows the first entry.
 # Only the first entry is shown.
 - date: "2026-12-19"
-  ssid: "Centro de Convenciones"
+  ssid: "Centro de Convenciones Marina"
   password: "hmarina2019"
   qr: "images/wifi-2026-12-19.png"
