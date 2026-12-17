@@ -205,10 +205,13 @@ schedule_ends_prefix: "termina"
 schedule_ended_prefix: "terminó"
 schedule_wifi_button: "Conectar al Wi-Fi"
 schedule_wifi_title: "Wi-Fi del evento"
+schedule_wifi_close: "Cerrar datos del Wi-Fi"
 schedule_wifi_qr_alt: "Código QR del Wi-Fi"
 schedule_wifi_qr_hint: "Escanea con tu cámara o mantén pulsado el código en iPhone para conectarte."
 schedule_wifi_network_label: "Red"
 schedule_wifi_password_label: "Clave"
+schedule_wifi_copy: "Copiar"
+schedule_wifi_copied: "Copiado"
 schedule_wifi_steps: "O copia la clave y selecciona la red en los ajustes de Wi-Fi de tu teléfono."
 
 # Travel Form
