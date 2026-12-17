@@ -255,13 +255,10 @@
             },
             updateActive() {
                 const today = this.currentCopanDate();
-                // Button is always visible: today's network if there is one,
-                // otherwise the next upcoming event's, or the last one after.
+                // Button is always visible: today's or the next upcoming
+                // event's network, or the last one once all have passed.
                 const sorted = [...this.networks].sort((a, b) => a.date.localeCompare(b.date));
-                const match = sorted.find((n) => n.date === today)
-                    || sorted.find((n) => n.date > today)
-                    || sorted[sorted.length - 1]
-                    || null;
+                const match = sorted.find((n) => n.date >= today) || sorted[sorted.length - 1] || null;
                 if (!match && this.open) this.closeModal();
                 if (match && this.active && match.date !== this.active.date) {
                     clearTimeout(this._copyTimer);
