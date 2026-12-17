@@ -203,6 +203,12 @@ schedule_show_earlier: "Ver eventos anteriores"
 schedule_hide_earlier: "Ocultar eventos anteriores"
 schedule_ends_prefix: "termina"
 schedule_ended_prefix: "terminó"
+schedule_wifi_title: "WiFi del salón"
+schedule_wifi_hint: "Escanea el código con la cámara de tu teléfono para conectarte, o únete manualmente:"
+schedule_wifi_network: "Red"
+schedule_wifi_password: "Clave"
+schedule_wifi_copy: "Copiar"
+schedule_wifi_copied: "Copiado"
 
 # Travel Form
 travel_form_retry: "No se pudo guardar. Haz otro cambio para reintentar."

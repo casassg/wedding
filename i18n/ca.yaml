@@ -202,6 +202,12 @@ schedule_show_earlier: "Veure esdeveniments anteriors"
 schedule_hide_earlier: "Ocultar esdeveniments anteriors"
 schedule_ends_prefix: "acaba"
 schedule_ended_prefix: "va acabar"
+schedule_wifi_title: "WiFi del saló"
+schedule_wifi_hint: "Escaneja el codi amb la càmera del telèfon per connectar-te, o uneix-te manualment:"
+schedule_wifi_network: "Xarxa"
+schedule_wifi_password: "Contrasenya"
+schedule_wifi_copy: "Copia"
+schedule_wifi_copied: "Copiat"
 
 # Travel Form
 travel_form_retry: "No s'ha pogut guardar. Fes un altre canvi per tornar-ho a provar."
