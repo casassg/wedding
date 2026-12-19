@@ -83,7 +83,7 @@
 </section>
 
 <!-- Schedule Section -->
-<section class="py-12 md:py-20 px-6 bg-cream" x-data="scheduleComponent('{{ .Site.Language.Lang }}')" data-ends-prefix="{{ i18n "schedule_ends_prefix" }}" data-ended-prefix="{{ i18n "schedule_ended_prefix" }}">
+<section class="py-12 md:py-20 px-6 bg-cream" x-data="scheduleComponent('{{ .Site.Language.Lang }}')">
     <div class="max-w-2xl mx-auto">
         <!-- Loading -->
         <div x-show="loading">
@@ -140,7 +140,6 @@
                                 <div class="flex items-baseline justify-between gap-3">
                                     <h3 class="font-hand text-3xl leading-tight min-w-0" :class="event.isPast ? 'text-gray-400' : 'text-gray-800'" x-text="event.localizedName"></h3>
                                     <span class="inline-flex items-center gap-1.5 shrink-0 font-sans text-xs sm:text-sm tabular-nums whitespace-nowrap"
-                                          :title="event.relativeTime ? event.timeDisplay : ''"
                                           :class="event.isCurrent ? 'font-semibold text-lavender' : (event.isPast ? 'font-medium text-gray-400' : 'font-medium text-gray-500')">
                                         <span x-show="event.isCurrent" class="schedule-live-dot w-2 h-2 rounded-full bg-lavender"></span>
                                         <span x-show="event.isCurrent" class="sr-only">{{ i18n "schedule_now" }}: </span>
