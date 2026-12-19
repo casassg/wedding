@@ -1259,12 +1259,8 @@
             lang: lang, // Language passed from Hugo template
             COPAN_TZ: 'America/Tegucigalpa', // Copan, Honduras timezone (UTC-6, no DST)
             
-            endsPrefix: '',
-            endedPrefix: '',
 
             init() {
-                this.endsPrefix = this.$el.dataset.endsPrefix || '';
-                this.endedPrefix = this.$el.dataset.endedPrefix || '';
                 this.fetchSchedule();
                 // Auto-refresh every 30 seconds
                 this.refreshInterval = setInterval(() => this.fetchSchedule(), 30000);
@@ -1390,15 +1386,13 @@
                     const isCurrent = this.isEventCurrent(event.start_time, event.end_time, now);
                     const isPast = this.isEventPast(event.end_time, event.start_time, now);
                     const timeDisplay = this.formatTimeRange(event.start_time, event.end_time);
-                    const relativeTime = this.formatRelativeTime(event.start_time, event.end_time, dateKey, isCurrent, isPast, now);
                     return {
                         ...event,
                         dateKey,
                         localStartTime: this.formatLocalTime(event.start_time),
                         localEndTime: this.formatLocalTime(event.end_time),
                         timeDisplay,
-                        relativeTime,
-                        displayTime: relativeTime || timeDisplay,
+                        displayTime: timeDisplay,
                         isCurrent,
                         isPast,
                         localizedName: this.localizedText(event.name),
@@ -1407,36 +1401,6 @@
                 });
             },
 
-            formatRelativeTime(startIso, endIso, dateKey, isCurrent, isPast, now = this.now) {
-                if (!dateKey || dateKey !== this.getDateKey(now.toISOString())) return '';
-                if (typeof Intl === 'undefined' || !Intl.RelativeTimeFormat) return '';
-                const start = this.parseDateTime(startIso);
-                const end = this.parseEventEnd(startIso, endIso);
-                let diffMs = null;
-                if (isCurrent) {
-                    diffMs = end ? end - now : null;
-                } else if (isPast) {
-                    diffMs = (end || start) ? (end || start) - now : null;
-                } else {
-                    diffMs = start ? start - now : null;
-                }
-                if (diffMs === null) return '';
-                const absMin = Math.abs(diffMs) / 60000;
-                const sign = diffMs < 0 ? -1 : 1;
-                let value, unit;
-                if (absMin < 60) {
-                    value = sign * Math.max(1, Math.round(absMin));
-                    unit = 'minute';
-                } else {
-                    value = sign * Math.max(1, Math.round(absMin / 60));
-                    unit = 'hour';
-                }
-                const rtf = new Intl.RelativeTimeFormat(this.locale, { numeric: 'always', style: 'long' });
-                const rel = rtf.format(value, unit);
-                if (isCurrent) return this.endsPrefix ? `${this.endsPrefix} ${rel}` : rel;
-                if (isPast) return (end && this.endedPrefix) ? `${this.endedPrefix} ${rel}` : rel;
-                return rel;
-            },
             
             get hiddenPastCount() {
                 const pastCount = this.processedEvents.filter(e => e.isPast).length;
