@@ -190,6 +190,7 @@ last_updated: "Actualizado hace"
 # Schedule Page
 nav_schedule: "Horario"
 schedule_title: "Horario de la Boda"
+schedule_thanks_title: "¡Gracias a todos por venir!"
 schedule_subtitle: "Esto es lo que tenemos planeado para la celebración. Horarios en Copán, Honduras (UTC-6)."
 schedule_back_home: "Volver al Inicio"
 schedule_loading: "Cargando horario..."

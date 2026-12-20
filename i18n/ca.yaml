@@ -189,6 +189,7 @@ last_updated: "Actualitzat fa"
 # Schedule Page
 nav_schedule: "Horari"
 schedule_title: "Horari del Casament"
+schedule_thanks_title: "Gràcies a tothom per venir!"
 schedule_subtitle: "Això és el que tenim planejat per a la celebració. Horaris a Copán, Hondures (UTC-6)."
 schedule_back_home: "Tornar a l'Inici"
 schedule_loading: "Carregant horari..."
