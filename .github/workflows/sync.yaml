@@ -1,10 +1,7 @@
 name: Sync RSVP Data
 
 on:
-  schedule:
-    # Run every 15 minutes
-    - cron: "42 */3 * * *"
-  workflow_dispatch: # Allow manual triggering
+  workflow_dispatch: # Allow manual triggering only (scheduled sync disabled post-wedding so Fly.io stays scaled to 0)
 
 jobs:
   sync:

@@ -74,131 +74,18 @@ func (h *Handler) GetInvite(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, ToInviteResponse(invite), http.StatusOK)
 }
 
-// PostRSVP handles POST /api/v1/invite/{invite_code}/rsvp
+// PostRSVP handles POST /api/v1/invite/{invite_code}/rsvp.
+// Edits are closed now that the wedding has taken place.
 func (h *Handler) PostRSVP(w http.ResponseWriter, r *http.Request) {
-	// Extract UUID from path
-	inviteCode := r.PathValue("invite_code")
-	if inviteCode == "" {
-		respondError(w, "Invalid invite code", http.StatusBadRequest)
-		return
-	}
-
-	// Parse request body
-	var req RSVPRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		respondError(w, "Invalid request body", http.StatusBadRequest)
-		return
-	}
-
-	// Get invite to validate against
-	invite, err := h.db.GetInviteByInviteCode(r.Context(), inviteCode)
-	if errors.Is(err, sql.ErrNoRows) {
-		respondError(w, "Invite not found", http.StatusNotFound)
-		return
-	}
-	if err != nil {
-		respondError(w, "Internal server error", http.StatusInternalServerError)
-		return
-	}
-	if invite == nil {
-		respondError(w, "Invite not found", http.StatusNotFound)
-		return
-	}
-	// Validate request
-	if err := validateRSVP(req, invite); err != nil {
-		respondError(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	// Update RSVP in database
-	dbReq := store.UpdateRSVPParams{
-		InputConfirmedAdults: req.AdultCount,
-		InputConfirmedKids:   req.KidCount,
-		InputDietaryInfo:     req.DietaryInfo,
-		InputMessage:         req.MessageForUs,
-		InputSong:            req.SongRequest,
-		InputInviteCode:      inviteCode,
-	}
-
-	if err := h.db.UpdateRSVP(r.Context(), &dbReq); err != nil {
-		rsvpSubmissions.WithLabelValues("error").Inc()
-		respondError(w, "Failed to save RSVP", http.StatusInternalServerError)
-		return
-	}
-
-	// Async update to Google Sheets
-	h.syncer.TriggerSync()
-
-	// Return success
-	rsvpSubmissions.WithLabelValues("success").Inc()
-	respondJSON(w, RSVPResponse{Success: true}, http.StatusOK)
+	rsvpSubmissions.WithLabelValues("closed").Inc()
+	respondError(w, "RSVP is closed", http.StatusGone)
 }
 
-// PostTravel handles POST /api/v1/invite/{invite_code}/travel
+// PostTravel handles POST /api/v1/invite/{invite_code}/travel.
+// Edits are closed now that the wedding has taken place.
 func (h *Handler) PostTravel(w http.ResponseWriter, r *http.Request) {
-	inviteCode := r.PathValue("invite_code")
-	if inviteCode == "" {
-		respondError(w, "Invalid invite code", http.StatusBadRequest)
-		return
-	}
-
-	var req TravelRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		respondError(w, "Invalid request body", http.StatusBadRequest)
-		return
-	}
-
-	invite, err := h.db.GetInviteByInviteCode(r.Context(), inviteCode)
-	if errors.Is(err, sql.ErrNoRows) {
-		respondError(w, "Invite not found", http.StatusNotFound)
-		return
-	}
-	if err != nil {
-		respondError(w, "Internal server error", http.StatusInternalServerError)
-		return
-	}
-	if invite == nil {
-		respondError(w, "Invite not found", http.StatusNotFound)
-		return
-	}
-	if invite.ConfirmedAdults == 0 {
-		respondError(w, "Travel info is only available after confirming attendance", http.StatusBadRequest)
-		return
-	}
-
-	if err := validateTravel(req); err != nil {
-		respondError(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	// Normalize dependent fields for guests from Honduras (no bus/flight questions).
-	inHonduras := strings.EqualFold(invite.Location, "HONDURAS")
-	req = normalizeTravel(req, inHonduras)
-
-	dbReq := store.UpdateTravelInfoParams{
-		InputBusTo:         req.BusTo,
-		InputPickup:        req.Pickup,
-		InputArrivalFlight: req.ArrivalFlight,
-		InputBusReturn:     req.BusReturn,
-		InputHotel:         req.Hotel,
-		InputNotes:         req.Notes,
-		InputCocktail:      req.Cocktail,
-		InputBrunch:        req.Brunch,
-		InputReturnDetail:  req.ReturnDetail,
-		InputInviteCode:    inviteCode,
-	}
-
-	if err := h.db.UpdateTravelInfo(r.Context(), &dbReq); err != nil {
-		log.Printf("Error updating travel info for %s: %v", inviteCode, err)
-		travelSubmissions.WithLabelValues("error").Inc()
-		respondError(w, "Failed to save travel info", http.StatusInternalServerError)
-		return
-	}
-
-	h.syncer.TriggerSync()
-
-	travelSubmissions.WithLabelValues("success").Inc()
-	respondJSON(w, RSVPResponse{Success: true}, http.StatusOK)
+	travelSubmissions.WithLabelValues("closed").Inc()
+	respondError(w, "Travel updates are closed", http.StatusGone)
 }
 
 // Health handles GET /health
