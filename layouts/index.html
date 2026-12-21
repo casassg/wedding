@@ -1,10 +1,11 @@
 {{ define "main" }}
     {{- partial "hero.html" . -}}
     {{- partial "welcome.html" . -}}
+    {{- if .Site.Params.showRSVP }}
     {{- partial "rsvp.html" . -}}
+    {{- end }}
     {{- partial "details.html" . -}}
     {{- partial "travel.html" . -}}
     {{- partial "spain.html" . -}}
     {{- partial "faq.html" . -}}
-    {{- partial "countdown.html" . -}}
 {{ end }}

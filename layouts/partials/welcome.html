@@ -12,8 +12,8 @@
                  alt="" aria-hidden="true">
         </div>
         <h2 class="font-hand text-5xl md:text-6xl mt-4 mb-8 text-gray-800 transform -rotate-1">{{ i18n "were_getting_married" }}</h2>
-        <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto font-sans text-lg">
-            {{ i18n "welcome_message" }}
+        <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto font-sans text-lg [&_a]:text-rose [&_a]:font-semibold [&_a]:hover:underline">
+            {{ i18n "welcome_message" | markdownify }}
         </p>
 
         <!-- Decorative Floral Divider -->
